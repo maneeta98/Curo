@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Elderly Reminder App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.16/dist/tailwind.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #9cadd0;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            margin: auto;
+            flex-grow: 1;
+        }
+
+        .option-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            background-color: rgba(255, 255, 255, 0.836);
+            height: 300px;
+            /* Adjust the height of the cards */
+        }
+
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Styles for the welcome message */
+        .welcome-message {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px 0;
+            background-color: #9cadd0fd;
+            color: rgb(86, 97, 112);
+            font-size: 14px;
+        }
+
+        /* Loading Animation Styles */
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loader {
+            border-top-color: #3498db;
+            animation: spin 1s infinite linear;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loading" class="flex justify-center items-center fixed inset-0 bg-white z-50">
+        <div class="loader ease-linear rounded-full border-8 border-t-8 border-gray-200 h-24 w-24 mb-4"></div>
+    </div>
+    <div class="container">
+        <div class="px-8 py-8 mt-18">
+            <h1 class="text-5xl font-bold mb-4 text-gray-800">Elderly Reminder App</h1>
+            <p class="text-2xl text-gray-600">A simple web app to help manage daily tasks and monitor health metrics.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mt-20">
+            <!-- Reminder Option Card -->
+            <div class="bg-white rounded-lg overflow-hidden shadow-lg option-card">
+                <a href="\reminder" class="block p-8 text-center">
+                    <i class="fas fa-bell text-blue-500 text-5xl mb-4"></i>
+                    <h2 class="text-4xl font-bold mb-4 text-blue-500">Reminder</h2>
+                    <p class="text-lg text-gray-700">Set and manage reminders for daily tasks including:</p>
+                    <ul class="text-md text-gray-700">
+                        <li><i class="fas fa-check-circle text-blue-500"></i> General reminders</li>
+                        <li><i class="fas fa-check-circle text-green-500"></i> Medication reminders</li>
+                        <li><i class="fas fa-check-circle text-yellow-500"></i> Appointment reminders</li>
+                    </ul>
+                </a>
+            </div>
+
+
+            <!-- Health Tracker Option Card -->
+            <div class="bg-white rounded-lg overflow-hidden shadow-lg option-card">
+                <a href="\health" class="block p-8 text-center">
+                    <i class="fas fa-heartbeat text-red-500 text-5xl mb-4"></i>
+                    <h2 class="text-4xl font-bold mb-4 text-red-500">Health Tracker</h2>
+                    <p class="text-lg text-gray-700">Monitor health metrics and track progress including:</p>
+                    <ul class="text-left text-gray-700">
+                        <li><i class="fas fa-check-circle text-red-500"></i> Keeping daily health metrics</li>
+                        <li><i class="fas fa-check-circle text-red-500"></i> Ability to search for specific date's data
+                        </li>
+                    </ul>
+                </a>
+            </div>
+
+
+        </div>
+    </div>
+
+    <footer>
+        <a href="https://github.com/Deep4GB/CMPSC472_FinalProject" target="_blank" rel="noopener noreferrer">&copy; 2023
+            Elderly Reminder App | All rights reserved</a>
+    </footer>
+
+
+    <!-- Font Awesome Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
+
+    <!-- Loading -->
+    <script>
+        function hideLoading() {
+            setTimeout(function () {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+            }, 700);
+        }
+
+        window.onload = hideLoading;
+    </script>
+</body>
+
+</html>
